@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!--
+    Use the same title in <title>, og:title and twitter:title,
+    and the same description (the article's excerpt) in all three description tags.
+  -->
+  <title>Breaking Glass Transitions | Codrops</title>
+  <meta name="description" content="A full-screen image gallery where each change of picture shatters a pane of glass over the viewport, with sound. Made with three.js (WebGPU, TSL) and GSAP." />
+  <!--
+    Use the folder the demo will live in (/Demos/ or /Tutorials/), with absolute URLs.
+    For variations (index2.html, ...), point canonical and og:url to that page.
+  -->
+  <link rel="canonical" href="https://tympanus.net/Demos/BreakingGlassTransitions/" />
+  <meta name="theme-color" content="#000" />
+  <!-- Social preview: absolute URLs, image 1200x630 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Codrops" />
+  <meta property="og:title" content="Breaking Glass Transitions | Codrops" />
+  <meta property="og:description" content="A full-screen image gallery where each change of picture shatters a pane of glass over the viewport, with sound. Made with three.js (WebGPU, TSL) and GSAP." />
+  <meta property="og:url" content="https://tympanus.net/Demos/BreakingGlassTransitions/" />
+  <meta property="og:image" content="https://tympanus.net/Demos/BreakingGlassTransitions/og-image.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="A pane of glass shattering over a photo of an orange stone, shards flying out of the hole and the next picture showing through" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@codrops" />
+  <meta name="twitter:title" content="Breaking Glass Transitions | Codrops" />
+  <meta name="twitter:description" content="A full-screen image gallery where each change of picture shatters a pane of glass over the viewport, with sound. Made with three.js (WebGPU, TSL) and GSAP." />
+  <meta name="twitter:image" content="https://tympanus.net/Demos/BreakingGlassTransitions/og-image.jpg" />
+  <meta name="twitter:image:alt" content="A pane of glass shattering over a photo of an orange stone, shards flying out of the hole and the next picture showing through" />
+  <link rel="icon" type="image/svg+xml" href="https://tympanus.net/favicon/favicon.svg" />
+  <link rel="shortcut icon" href="https://tympanus.net/favicon/favicon.ico" />
+  <link rel="preload" href="fonts/InstrumentSans-Latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" type="text/css" href="css/base.css" />
+  <!-- Added on the live server only, leave commented out in the repo -->
+  <!--script src="//tympanus.net/codrops/adpacks/analytics.js"></script-->
+</head>
+
+<body class="loading">
+  <main>
+    <!-- The frame lies over the gallery: the title, the links and the variations along the top, the tags under
+         the title and the sound switch at the bottom right (css/base.css) -->
+    <header class="frame">
+      <h1 class="frame__title">Breaking Glass Transitions</h1>
+      <nav class="frame__links" aria-label="Demo links">
+        <a href="https://tympanus.net/codrops/hub/">All demos</a>
+        <a href="https://github.com/codrops/BreakingGlassTransitions">GitHub</a>
+      </nav>
+      <nav class="frame__tags" aria-label="Tags">
+        <a href="https://tympanus.net/codrops/hub/tag/slideshow/">#slideshow</a>
+        <a href="https://tympanus.net/codrops/hub/tag/three-js/">#three.js</a>
+        <a href="https://tympanus.net/codrops/hub/tag/webgpu/">#webgpu</a>
+        <a href="https://tympanus.net/codrops/hub/tag/tsl/">#tsl</a>
+        <a href="https://tympanus.net/codrops/hub/tag/webgl/">#webgl</a>
+        <a href="https://tympanus.net/codrops/hub/tag/gsap/">#gsap</a>
+      </nav>
+      <nav class="frame__demos" aria-label="Variations">
+        <span class="frame__demo frame__demo--current" aria-current="page">Annealed glass</span>
+        <a class="frame__demo" href="index2.html">Tempered glass</a>
+        <a class="frame__demo" href="index3.html">Laminated glass</a>
+        <a class="frame__demo" href="index4.html">Glass on a table</a>
+      </nav>
+      <!-- Turns the sound of the break on and off (js/sound.js), which shows it once the page can make sound -->
+      <button class="frame__sound" type="button" role="switch" aria-checked="true" data-sound hidden>Sound <span data-sound-state aria-hidden="true">on</span></button>
+    </header>
+    <!-- The pictures cross-fade by themselves (css/base.css). With WebGPU or WebGL 2 the canvas lies over
+         them and draws each change as the effect named in data-transition (js/index.js). -->
+    <div class="gallery" data-gallery data-transition="glass">
+      <div class="gallery__images">
+        <img class="gallery__img is-current" src="img/1.jpg" width="1456" height="816" alt="A large orange stone leaning on a small grey rock, against a dark blue wall" />
+        <img class="gallery__img" src="img/2.jpg" width="1456" height="816" alt="A tall pale green stone standing against a teal wall" />
+        <img class="gallery__img" src="img/3.jpg" width="1456" height="816" alt="A red faceted stone on a small plinth in a dark room" />
+        <img class="gallery__img" src="img/4.jpg" width="1456" height="816" alt="A green sphere and two grey stones on a flat dark slab, against a pale grey wall" />
+        <img class="gallery__img" src="img/5.jpg" width="1456" height="816" alt="Two blue stones stacked in front of a violet and pink glow" />
+        <img class="gallery__img" src="img/6.jpg" width="1456" height="816" alt="A cream stone arch resting in a stone bowl, against a dark wall" />
+      </div>
+      <canvas class="gallery__canvas" aria-hidden="true"></canvas>
+      <div class="gallery__nav" role="group" aria-label="Gallery">
+        <button class="gallery__button" type="button" aria-label="Previous picture" data-prev>Prev</button>
+        <button class="gallery__button" type="button" aria-label="Next picture" data-next>Next</button>
+      </div>
+      <!-- Tells screen readers which picture is shown after a change (js/gallery.js) -->
+      <p class="gallery__status" aria-live="polite" data-status></p>
+    </div>
+  </main>
+  <script src="js/gsap.min.js"></script>
+  <script type="module" src="js/index.js"></script>
+  <!-- Added on the live server only, leave commented out in the repo -->
+  <!--script src="https://tympanus.net/codrops/adpacks/cda_sponsor.js"></script-->
+</body>
+
+</html>
